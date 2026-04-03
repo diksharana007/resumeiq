@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ResumeIQ — Sign In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050608;--bg2:#0a0c14;--bg3:#111520;--card:#0e1019;
+  --border:rgba(255,255,255,0.06);--border2:rgba(99,179,237,0.3);
+  --text:#eef0fa;--muted:#5a5d72;--dim:#8a8da8;
+  --blue:#63b3ed;--cyan:#4fd1c5;--green:#68d391;--red:#fc8181;--amber:#f6ad55;
+  --font:'Outfit',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:stretch}
+
+/* ── Grid noise overlay ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:.4;pointer-events:none;z-index:0
+}
+
+/* ── LEFT: brand panel ── */
+.brand-panel{
+  flex:1;display:flex;flex-direction:column;justify-content:center;padding:64px;
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#050608 0%,#0a0d1a 50%,#050811 100%);
+  border-right:1px solid var(--border);
+}
+.brand-panel::before{
+  content:'';position:absolute;top:-120px;left:-80px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(99,179,237,.08) 0%,transparent 70%);
+  pointer-events:none
+}
+.brand-panel::after{
+  content:'';position:absolute;bottom:-80px;right:-60px;
+  width:350px;height:350px;border-radius:50%;
+  background:radial-gradient(circle,rgba(79,209,197,.06) 0%,transparent 70%);
+  pointer-events:none
+}
+.logo{
+  font-size:1.6rem;font-weight:900;letter-spacing:-.04em;
+  margin-bottom:56px;position:relative;z-index:1;
+}
+.logo em{color:var(--blue);font-style:normal}
+.brand-tagline{
+  font-size:clamp(2rem,3.5vw,3.4rem);font-weight:800;
+  line-height:1.08;letter-spacing:-.04em;margin-bottom:20px;
+  position:relative;z-index:1;
+}
+.brand-tagline .hl{
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.brand-sub{
+  font-size:1rem;color:var(--dim);line-height:1.75;
+  max-width:400px;margin-bottom:48px;font-weight:300;
+  position:relative;z-index:1;
+}
+.feat-list{display:flex;flex-direction:column;gap:16px;position:relative;z-index:1}
+.feat{display:flex;align-items:center;gap:16px}
+.feat-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));flex-shrink:0
+}
+.feat span{font-size:.88rem;color:var(--dim);line-height:1.5}
+.feat strong{color:var(--text);font-weight:600}
+
+/* ── RIGHT: auth panel ── */
+.auth-panel{
+  width:480px;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  padding:56px 48px;position:relative;z-index:1;
+  background:var(--bg2);
+}
+.auth-box{width:100%}
+
+/* Tabs */
+.tabs{
+  display:flex;gap:2px;padding:4px;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:14px;margin-bottom:32px;
+}
+.tab{
+  flex:1;border:none;background:none;
+  color:var(--muted);font-family:var(--font);font-size:.9rem;font-weight:600;
+  padding:11px 16px;border-radius:11px;cursor:pointer;
+  transition:all .2s;
+}
+.tab:hover{color:var(--dim)}
+.tab.on{background:var(--card);color:var(--text);border:1px solid var(--border)}
+
+/* Forms */
+.form{display:flex;flex-direction:column;gap:18px}
+.fgrp{display:flex;flex-direction:column;gap:7px}
+.flabel{
+  font-family:var(--mono);font-size:.7rem;font-weight:500;
+  color:var(--muted);text-transform:uppercase;letter-spacing:.1em;
+}
+.finput{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:10px;color:var(--text);
+  font-family:var(--font);font-size:.95rem;
+  padding:13px 16px;outline:none;
+  transition:border-color .2s,box-shadow .2s;width:100%;
+}
+.finput:focus{border-color:var(--border2);box-shadow:0 0 0 3px rgba(99,179,237,.08)}
+.finput::placeholder{color:var(--muted)}
+.finput.err{border-color:rgba(252,129,129,.4)}
+.pwwrap{position:relative}
+.pwwrap .finput{padding-right:48px}
+.toggle{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;
+  font-size:1.1rem;color:var(--muted);padding:0;line-height:1;
+}
+.toggle:hover{color:var(--dim)}
+
+/* Strength bars */
+.bars{display:flex;gap:4px;margin-top:6px}
+.bar{flex:1;height:3px;border-radius:2px;background:var(--border);transition:background .3s}
+.bar.s1{background:var(--red)}.bar.s2{background:var(--amber)}
+.bar.s3{background:var(--cyan)}.bar.s4{background:var(--green)}
+
+/* Password rules */
+.rules{display:none;flex-direction:column;gap:5px;margin-top:8px}
+.rule{
+  font-family:var(--mono);font-size:.72rem;
+  display:flex;align-items:center;gap:7px;color:var(--muted);
+  transition:color .2s;
+}
+.rule.ok{color:var(--green)}.rule.fail{color:var(--red)}
+
+/* Submit */
+.submit{
+  width:100%;background:linear-gradient(135deg,var(--blue) 0%,var(--cyan) 100%);
+  color:#020408;border:none;border-radius:10px;
+  font-family:var(--font);font-size:1rem;font-weight:700;
+  padding:14px;cursor:pointer;margin-top:4px;
+  transition:all .2s;position:relative;overflow:hidden;
+}
+.submit:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(99,179,237,.3)}
+.submit:disabled{background:var(--bg3);color:var(--muted);cursor:not-allowed;transform:none;box-shadow:none}
+.spin{
+  display:none;width:18px;height:18px;
+  border:2px solid rgba(0,0,0,.2);border-top-color:#020408;
+  border-radius:50%;animation:spin .7s linear infinite;margin:0 auto;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Messages */
+.emsg,.smsg{
+  padding:12px 16px;border-radius:10px;
+  font-family:var(--mono);font-size:.78rem;line-height:1.5;
+  display:none;
+}
+.emsg{background:rgba(252,129,129,.07);border:1px solid rgba(252,129,129,.22);color:var(--red)}
+.smsg{background:rgba(104,211,145,.07);border:1px solid rgba(104,211,145,.22);color:var(--green)}
+
+/* Responsive */
+@media(max-width:900px){
+  body{flex-direction:column}
+  .brand-panel{display:none}
+  .auth-panel{width:100%;padding:40px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- BRAND SIDE -->
+<div class="brand-panel">
+  <div class="logo">Resume<em>IQ</em></div>
+  <h1 class="brand-tagline">Get the job<br/>you <span class="hl">actually want.</span></h1>
+  <p class="brand-sub">ML-powered resume scoring with PDF import, skill gap analysis, and Claude AI coaching — built for serious job seekers.</p>
+  <div class="feat-list">
+    <div class="feat"><div class="feat-dot"></div><span><strong>PDF Import</strong> — drag & drop your resume, extracted instantly</span></div>
+    <div class="feat"><div class="feat-dot"></div><span><strong>TF-IDF ML Engine</strong> — cosine similarity scoring against any JD</span></div>
+    <div class="feat"><div class="feat-dot"></div><span><strong>Claude AI</strong> — rewrites bullets, surfaces gaps, suggests roles</span></div>
+    <div class="feat"><div class="feat-dot"></div><span><strong>Analysis History</strong> — track every application you've scored</span></div>
+  </div>
+</div>
+
+<!-- AUTH SIDE -->
+<div class="auth-panel">
+  <div class="auth-box">
+
+    <div class="tabs">
+      <button class="tab on" id="tLogin" onclick="show('login')">Sign In</button>
+      <button class="tab" id="tReg" onclick="show('reg')">Create Account</button>
+    </div>
+
+    <div id="emsg" class="emsg"></div>
+    <div id="smsg" class="smsg"></div>
+
+    <!-- LOGIN -->
+    <div id="fLogin" class="form">
+      <div class="fgrp">
+        <label class="flabel">Username</label>
+        <input id="lUser" class="finput" type="text" placeholder="your_username" autocomplete="username"/>
+      </div>
+      <div class="fgrp">
+        <label class="flabel">Password</label>
+        <div class="pwwrap">
+          <input id="lPass" class="finput" type="password" placeholder="••••••••" autocomplete="current-password"/>
+          <button class="toggle" onclick="togglePw('lPass',this)" type="button">👁</button>
+        </div>
+      </div>
+      <button class="submit" id="btnLogin" onclick="doLogin()">
+        <span id="loginTxt">Sign In →</span>
+        <div class="spin" id="lSpin"></div>
+      </button>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="fReg" class="form" style="display:none">
+      <div class="fgrp">
+        <label class="flabel">Username</label>
+        <input id="rUser" class="finput" type="text" placeholder="cool_username" autocomplete="username" oninput="valUser(this)"/>
+      </div>
+      <div class="fgrp">
+        <label class="flabel">Email <span style="color:var(--muted)">(optional)</span></label>
+        <input id="rEmail" class="finput" type="email" placeholder="you@example.com"/>
+      </div>
+      <div class="fgrp">
+        <label class="flabel">Password</label>
+        <div class="pwwrap">
+          <input id="rPass" class="finput" type="password" placeholder="Min 8 chars" autocomplete="new-password" oninput="checkStr(this.value)"/>
+          <button class="toggle" onclick="togglePw('rPass',this)" type="button">👁</button>
+        </div>
+        <div class="bars">
+          <div class="bar" id="b1"></div><div class="bar" id="b2"></div>
+          <div class="bar" id="b3"></div><div class="bar" id="b4"></div>
+        </div>
+        <div class="rules" id="rules">
+          <div class="rule" id="r1">✗ At least 8 characters</div>
+          <div class="rule" id="r2">✗ One uppercase letter (A–Z)</div>
+          <div class="rule" id="r3">✗ One number (0–9)</div>
+        </div>
+      </div>
+      <div class="fgrp">
+        <label class="flabel">Confirm Password</label>
+        <div class="pwwrap">
+          <input id="rConf" class="finput" type="password" placeholder="Repeat password" autocomplete="new-password"/>
+          <button class="toggle" onclick="togglePw('rConf',this)" type="button">👁</button>
+        </div>
+      </div>
+      <button class="submit" id="btnReg" onclick="doReg()">
+        <span id="regTxt">Create Account →</span>
+        <div class="spin" id="rSpin"></div>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+if(localStorage.getItem('riq_token')) location.href='/app';
+
+function show(t){
+  document.getElementById('fLogin').style.display=t==='login'?'flex':'none';
+  document.getElementById('fReg').style.display=t==='reg'?'flex':'none';
+  document.getElementById('tLogin').className='tab'+(t==='login'?' on':'');
+  document.getElementById('tReg').className='tab'+(t==='reg'?' on':'');
+  clr();
+}
+function clr(){
+  ['emsg','smsg'].forEach(id=>{const el=document.getElementById(id);el.style.display='none';el.textContent='';});
+}
+function err(m){const el=document.getElementById('emsg');el.textContent=m;el.style.display='block';document.getElementById('smsg').style.display='none';}
+function ok(m){const el=document.getElementById('smsg');el.textContent=m;el.style.display='block';document.getElementById('emsg').style.display='none';}
+function loading(id,spinId,on){
+  document.getElementById(id).disabled=on;
+  document.getElementById(spinId).style.display=on?'block':'none';
+  const txtId=id==='btnLogin'?'loginTxt':'regTxt';
+  document.getElementById(txtId).style.display=on?'none':'inline';
+}
+function togglePw(id,btn){
+  const el=document.getElementById(id);
+  el.type=el.type==='password'?'text':'password';
+  btn.textContent=el.type==='password'?'👁':'🙈';
+}
+function valUser(el){
+  const ok=/^[a-z0-9_]{3,}$/i.test(el.value);
+  el.className='finput'+(el.value&&!ok?' err':'');
+}
+function checkStr(pw){
+  document.getElementById('rules').style.display='flex';
+  const l=pw.length>=8,u=/[A-Z]/.test(pw),n=/[0-9]/.test(pw),x=pw.length>=12;
+  setRule('r1',l,'At least 8 characters');setRule('r2',u,'One uppercase letter (A–Z)');setRule('r3',n,'One number (0–9)');
+  const s=[l,u,n,x].filter(Boolean).length;
+  ['b1','b2','b3','b4'].forEach((id,i)=>{
+    document.getElementById(id).className='bar'+(i<s?' s'+s:'');
+  });
+}
+function setRule(id,pass,txt){
+  const el=document.getElementById(id);
+  el.className='rule '+(pass?'ok':'fail');
+  el.textContent=(pass?'✓':'✗')+' '+txt;
+}
+async function doLogin(){
+  const u=document.getElementById('lUser').value.trim();
+  const p=document.getElementById('lPass').value;
+  if(!u||!p){err('Fill in all fields.');return;}
+  clr();loading('btnLogin','lSpin',true);
+  try{
+    const r=await fetch('/api/auth/login',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});
+    const d=await r.json();
+    if(!r.ok){err(d.error||'Login failed');return;}
+    localStorage.setItem('riq_token',d.token);localStorage.setItem('riq_user',d.username);
+    ok('Welcome back! Redirecting…');setTimeout(()=>location.href='/app',700);
+  }catch(e){err('Cannot reach server. Is Flask running?');}
+  finally{loading('btnLogin','lSpin',false);}
+}
+async function doReg(){
+  const u=document.getElementById('rUser').value.trim();
+  const e=document.getElementById('rEmail').value.trim();
+  const p=document.getElementById('rPass').value;
+  const c=document.getElementById('rConf').value;
+  if(!u||!p){err('Username and password are required.');return;}
+  if(p!==c){err('Passwords do not match.');return;}
+  if(p.length<8||!/[A-Z]/.test(p)||!/[0-9]/.test(p)){err('Password must be 8+ chars with uppercase and number.');return;}
+  clr();loading('btnReg','rSpin',true);
+  try{
+    const r=await fetch('/api/auth/register',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,email:e,password:p})});
+    const d=await r.json();
+    if(!r.ok){err(d.error||'Registration failed');return;}
+    localStorage.setItem('riq_token',d.token);localStorage.setItem('riq_user',d.username);
+    ok('Account created! Redirecting…');setTimeout(()=>location.href='/app',700);
+  }catch(e){err('Cannot reach server. Is Flask running?');}
+  finally{loading('btnReg','rSpin',false);}
+}
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;
+  const loginVisible=document.getElementById('fLogin').style.display!=='none';
+  if(loginVisible)doLogin();else doReg();
+});
+</script>
+</body>
+</html>
