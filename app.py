@@ -1,6 +1,6 @@
 """
 ResumeIQ v2 — Flask Backend
-Auth + PDF + ML + Claude AI
+Auth + PDF + ML 
 """
 import os, re, json, uuid, hashlib, secrets, datetime, pathlib, sqlite3
 from functools import wraps
@@ -39,7 +39,7 @@ JWT_HOURS   = 24
 UPLOAD_DIR  = os.path.join(os.path.dirname(__file__), "static", "uploads")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
-import pathlib             # username → {password_hash, salt, email, created_at, analyses[]}
+import pathlib             
 
 DB_FILE = pathlib.Path(__file__).parent / "resumeiq.db"
 
@@ -171,7 +171,7 @@ def ml_analyze(resume, job):
             "breakdown": breakdown, "overall": overall,
             "keywords": top_keywords(job), "resume_cats": rs}
 
-# ── Gemini AI ─────────────────────────────────────────────────────────────────
+# ── GROQ AI ─────────────────────────────────────────────────────────────────
 def call_gemini(resume, job, ml):
     if not GROQ_OK or not GROQ_API_KEY or "your-groq-key" in GROQ_API_KEY:
         print("⚠️  Groq key not set — using ML only")
@@ -329,9 +329,9 @@ def analyze():
     try:
         ai = call_gemini(resume, job, ml)
         if ai:
-            print("✅ Gemini analysis successful")
+            print("✅ Groq analysis successful")
     except Exception as ex:
-        print(f"❌ Gemini error: {ex}")
+        print(f"❌ Groq error: {ex}")
         ai = None
 
     if ai:
