@@ -4,7 +4,7 @@
 
 ```bash
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY=sk-ant-...   # optional for ML-only mode
+export GROQ_API_KEY=gsk_...   # optional for ML-only mode
 python app.py
 ```
 Open http://localhost:5000
